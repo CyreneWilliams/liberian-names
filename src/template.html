@@ -452,7 +452,7 @@ footer .editor-link{color:var(--muted);font-size:13px}
         <p class="eyebrow" style="color:var(--band-muted)">The archive is open</p>
         <h2 style="margin-top:10px">Add a name, a spelling or a meaning.</h2>
         <p class="lede">Every entry came from someone who knew it. Your grandmother's version counts, and so does the spelling on your cousin's birth certificate.</p>
-        <p class="big" id="contrib-total">—<small>contributions from the community since 2021</small></p>
+        <p class="big" id="contrib-total">—<small>contributions from the community since 2020</small></p>
         <ol>
           <li><b>Share what you know.</b> A new name, another spelling, or a meaning from your tribe.</li>
           <li><b>An editor reviews it</b> so the archive stays trustworthy.</li>
@@ -558,7 +558,7 @@ footer .editor-link{color:var(--muted);font-size:13px}
         </div>
         <div>
           <h3>Where the names come from</h3>
-          <p>In 2021 Liberians at home and abroad were asked for the traditional names they knew, what they mean, and which tribe uses them. Repeat answers were merged, so each name appears once with every meaning people gave and a count of how many people shared it. A few entries come from published sources such as TLC Africa; they're labelled until the community confirms them.</p>
+          <p>In 2020 Liberians at home and abroad were asked for the traditional names they knew, what they mean, and which tribe uses them. Repeat answers were merged, so each name appears once with every meaning people gave and a count of how many people shared it. A few entries come from published sources such as TLC Africa; they're labelled until the community confirms them.</p>
         </div>
         <div>
           <h3>About spelling</h3>
@@ -566,7 +566,7 @@ footer .editor-link{color:var(--muted);font-size:13px}
         </div>
         <div>
           <h3>Who's behind it</h3>
-          <p>Liberian Names was founded by Cyrene Williams and Winifred Gray-Johnson. Both are co-founders and contributors: they started gathering names in 2021 and still add to the archive.</p>
+          <p>Liberian Names was founded by Cyrene Williams and Winifred Gray-Johnson. Both are co-founders and contributors: they started gathering names in 2020 and still add to the archive.</p>
         </div>
         <div>
           <h3>Common family names</h3>
@@ -578,7 +578,7 @@ footer .editor-link{color:var(--muted);font-size:13px}
   </section>
 </main>
 <div class="ribbon" aria-hidden="true"></div>
-<footer class="wrap"><p>Liberian Names · an open community archive, started 2021. Every meaning is reviewed before it appears.</p><p class="credit">A project by Cyrene Williams and Winifred Gray-Johnson, co-founders and contributors</p><p><a class="editor-link" href="/names/">Browse every name</a> · <a class="editor-link" href="/how-we-use-contributions/">How we use contributions</a> · <a class="editor-link" href="#editor" id="editor-link">Editor sign-in</a></p></footer>
+<footer class="wrap"><p>Liberian Names · an open community archive, started 2020. Every meaning is reviewed before it appears.</p><p class="credit">A project by Cyrene Williams and Winifred Gray-Johnson, co-founders and contributors</p><p><a class="editor-link" href="/names/">Browse every name</a> · <a class="editor-link" href="/how-we-use-contributions/">How we use contributions</a> · <a class="editor-link" href="#editor" id="editor-link">Editor sign-in</a></p></footer>
 
 <div class="scrim" id="scrim" hidden>
   <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title"></div>
@@ -769,7 +769,7 @@ function renderDaily(){
   const total = entries.reduce((s,e) => s+e.sub, 0) + RAW.s.length;
   const tribes = new Set(entries.flatMap(e => e.tribes));
   $("#facts").innerHTML = `<span><b>${entries.length}</b>names</span><span><b>${tribes.size}</b>tribes</span><span><b>${total}</b>contributions</span>`;
-  $("#contrib-total").innerHTML = `${total}<small>contributions from the community since 2021</small>`;
+  $("#contrib-total").innerHTML = `${total}<small>contributions from the community since 2020</small>`;
   $("#quick").innerHTML = ["first girl","God","heart","war","patience","Kpelle","Kru"].map(q => `<button type="button" data-quick="${q}">${q}</button>`).join("");
 }
 
