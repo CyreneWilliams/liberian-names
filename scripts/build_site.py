@@ -92,12 +92,12 @@ site_ld = {
          "name": "Liberian Names: an archive of Liberian traditional names",
          "description": (f"A community-built record of {len(names)} Liberian traditional names across "
                          f"{tribe_count} ethnic groups, with meanings, spellings, pronunciations, birth-order "
-                         "names and the number of people who shared each meaning. Collection began in 2020; "
+                         "names and the number of people who shared each meaning. Collection began in 2021; "
                          "every contribution is reviewed by an editor before it is published."),
          "url": SITE + "/", "keywords": ["Liberia", "names", "onomastics", "Kpelle", "Bassa", "Kru",
                                          "Grebo", "Vai", "Lorma", "cultural heritage", "oral tradition"],
          "spatialCoverage": {"@type": "Place", "name": "Liberia"},
-         "temporalCoverage": "2020/..", "inLanguage": "en", "isAccessibleForFree": True,
+         "temporalCoverage": "2021/..", "inLanguage": "en", "isAccessibleForFree": True,
          "creator": [{"@type": "Person", "name": n} for n in FOUNDERS],
          "dateModified": today, "license": "https://creativecommons.org/licenses/by-nc/4.0/",
          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data/liberian-names.csv"},
@@ -172,7 +172,7 @@ def page(title, desc, url, body, jsonld=None, robots=None):
 <main class="wrap">
 {body}
 </main>
-<footer><div class="wrap">Liberian Names · an open community archive, started 2020. Every meaning is reviewed before it appears.<br>
+<footer><div class="wrap">Liberian Names · an open community archive, started 2021. Every meaning is reviewed before it appears.<br>
 A project by Cyrene Williams and Winifred Gray-Johnson, co-founders and contributors<br>
 <a href="/names/">Browse every name</a> · <a href="/how-we-use-contributions/">How we use contributions</a> · <a href="/names/#download">Download the archive</a></div></footer>
 </body>
