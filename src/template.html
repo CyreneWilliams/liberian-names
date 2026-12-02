@@ -1056,19 +1056,25 @@ function renderReview(){
       it.meaning ? ["Meaning", esc(it.meaning)] : null, it.tribe ? ["Tribe", esc(it.tribe)] : null,
       it.gender ? ["Gender", G[it.gender]] : null, it.pron ? ["Say it", esc(it.pron)] : null, it.story ? ["Story", esc(it.story)] : null,
       (it.clip || it.clipSlow) ? ["Recording", `<span class="clips">${it.clip?`<button type="button" class="play" data-rplay="${esc(it.clip)}">${SPK}Natural</button>`:""}${it.clipSlow?`<button type="button" class="play" data-rplay="${esc(it.clipSlow)}">${SPK}Slow</button>`:""}</span>`] : null,
-      (it.clip || it.clipSlow) ? ["Consent", it.consent ? `<span class="ok-tag">✓ Consent given</span>` : `<span class="warn-tag">Not given</span> <span style="color:var(--muted)">(sent before consent was asked, so it can't be approved)</span>`] : null,
+      (it.clip || it.clipSlow) ? ["Consent", it.consent ? `<span class="ok-tag">✓ Consent given</span>` : `<span class="warn-tag">Not given</span> <span style="color:var(--muted)">(sent before consent was asked. You can still approve it as an editor.)</span>`] : null,
       ["From", (it.credit ? esc(it.credit) + ", " : "Anonymous, ") + (SRC[it.source]||"")],
       ["Sent", new Date(it.at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})]
     ].filter(Boolean);
     return `<article class="rv-item"><div><p class="eyebrow">${K[it.kind]||""}</p><h3 style="margin-top:6px">${esc(it.name)}</h3>
       <dl>${rows.map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div>
-      <div class="rv-actions"><button class="btn ok" type="button" data-approve="${n}"${(it.clip || it.clipSlow) && !it.consent ? " disabled title=\"A recording needs consent before it can be published\"" : ""}>Approve</button><button class="btn" type="button" data-decline="${n}">Decline</button></div></article>`;
+      <div class="rv-actions"><button class="btn ok" type="button" data-approve="${n}">${(it.clip || it.clipSlow) && !it.consent ? "Approve anyway" : "Approve"}</button><button class="btn" type="button" data-decline="${n}">Decline</button></div></article>`;
   }).join("");
 }
 async function decide(n, ok){
   const q = queue[n]; if (!q || !sb) return;
   const it = q.it;
-  if (ok && (it.clip || it.clipSlow) && !it.consent) return;
+  // A recording sent before consent was asked needs a second, deliberate click from the editor.
+  if (ok && (it.clip || it.clipSlow) && !it.consent && !it.armed) {
+    it.armed = true;
+    const b = document.querySelector(`[data-approve="${n}"]`);
+    if (b) b.textContent = "Click again to publish without consent";
+    return;
+  }
   const btns = document.querySelectorAll(`[data-approve="${n}"],[data-decline="${n}"]`); btns.forEach(b => b.disabled = true);
   try {
     if (ok) {

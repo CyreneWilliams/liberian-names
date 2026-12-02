@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Liberian Names: an open archive of Liberian traditional names">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#002868">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liberiannames.com/#website","name":"Liberian Names","url":"https://liberiannames.com/","description":"An open, community-built archive of Liberian traditional names: meanings, tribes, spellings and the people who shared them.","inLanguage":"en","publisher":{"@id":"https://liberiannames.com/#project"}},{"@type":"Organization","@id":"https://liberiannames.com/#project","name":"Liberian Names","url":"https://liberiannames.com/","logo":"https://liberiannames.com/assets/social-card.png","founder":[{"@type":"Person","name":"Cyrene Williams"},{"@type":"Person","name":"Winifred Gray-Johnson"}]},{"@type":"Dataset","@id":"https://liberiannames.com/#dataset","name":"Liberian Names: an archive of Liberian traditional names","description":"A community-built record of 499 Liberian traditional names across 14 ethnic groups, with meanings, spellings, pronunciations, birth-order names and the number of people who shared each meaning. Collection began in 2020; every contribution is reviewed by an editor before it is published.","url":"https://liberiannames.com/","keywords":["Liberia","names","onomastics","Kpelle","Bassa","Kru","Grebo","Vai","Lorma","cultural heritage","oral tradition"],"spatialCoverage":{"@type":"Place","name":"Liberia"},"temporalCoverage":"2020/..","inLanguage":"en","isAccessibleForFree":true,"creator":[{"@type":"Person","name":"Cyrene Williams"},{"@type":"Person","name":"Winifred Gray-Johnson"}],"dateModified":"2026-12-01","license":"https://creativecommons.org/licenses/by-nc/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://liberiannames.com/data/liberian-names.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://liberiannames.com/data/liberian-names.json"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://liberiannames.com/#website","name":"Liberian Names","url":"https://liberiannames.com/","description":"An open, community-built archive of Liberian traditional names: meanings, tribes, spellings and the people who shared them.","inLanguage":"en","publisher":{"@id":"https://liberiannames.com/#project"}},{"@type":"Organization","@id":"https://liberiannames.com/#project","name":"Liberian Names","url":"https://liberiannames.com/","logo":"https://liberiannames.com/assets/social-card.png","founder":[{"@type":"Person","name":"Cyrene Williams"},{"@type":"Person","name":"Winifred Gray-Johnson"}]},{"@type":"Dataset","@id":"https://liberiannames.com/#dataset","name":"Liberian Names: an archive of Liberian traditional names","description":"A community-built record of 499 Liberian traditional names across 14 ethnic groups, with meanings, spellings, pronunciations, birth-order names and the number of people who shared each meaning. Collection began in 2020; every contribution is reviewed by an editor before it is published.","url":"https://liberiannames.com/","keywords":["Liberia","names","onomastics","Kpelle","Bassa","Kru","Grebo","Vai","Lorma","cultural heritage","oral tradition"],"spatialCoverage":{"@type":"Place","name":"Liberia"},"temporalCoverage":"2020/..","inLanguage":"en","isAccessibleForFree":true,"creator":[{"@type":"Person","name":"Cyrene Williams"},{"@type":"Person","name":"Winifred Gray-Johnson"}],"dateModified":"2026-12-02","license":"https://creativecommons.org/licenses/by-nc/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://liberiannames.com/data/liberian-names.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://liberiannames.com/data/liberian-names.json"}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23002868'/%3E%3Cpath fill='%23fff' d='M16 5l2.6 7.9H27l-6.8 4.9 2.6 7.9L16 20.8l-6.8 4.9 2.6-7.9L5 12.9h8.4z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1056,19 +1056,25 @@ function renderReview(){
       it.meaning ? ["Meaning", esc(it.meaning)] : null, it.tribe ? ["Tribe", esc(it.tribe)] : null,
       it.gender ? ["Gender", G[it.gender]] : null, it.pron ? ["Say it", esc(it.pron)] : null, it.story ? ["Story", esc(it.story)] : null,
       (it.clip || it.clipSlow) ? ["Recording", `<span class="clips">${it.clip?`<button type="button" class="play" data-rplay="${esc(it.clip)}">${SPK}Natural</button>`:""}${it.clipSlow?`<button type="button" class="play" data-rplay="${esc(it.clipSlow)}">${SPK}Slow</button>`:""}</span>`] : null,
-      (it.clip || it.clipSlow) ? ["Consent", it.consent ? `<span class="ok-tag">✓ Consent given</span>` : `<span class="warn-tag">Not given</span> <span style="color:var(--muted)">(sent before consent was asked, so it can't be approved)</span>`] : null,
+      (it.clip || it.clipSlow) ? ["Consent", it.consent ? `<span class="ok-tag">✓ Consent given</span>` : `<span class="warn-tag">Not given</span> <span style="color:var(--muted)">(sent before consent was asked. You can still approve it as an editor.)</span>`] : null,
       ["From", (it.credit ? esc(it.credit) + ", " : "Anonymous, ") + (SRC[it.source]||"")],
       ["Sent", new Date(it.at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})]
     ].filter(Boolean);
     return `<article class="rv-item"><div><p class="eyebrow">${K[it.kind]||""}</p><h3 style="margin-top:6px">${esc(it.name)}</h3>
       <dl>${rows.map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div>
-      <div class="rv-actions"><button class="btn ok" type="button" data-approve="${n}"${(it.clip || it.clipSlow) && !it.consent ? " disabled title=\"A recording needs consent before it can be published\"" : ""}>Approve</button><button class="btn" type="button" data-decline="${n}">Decline</button></div></article>`;
+      <div class="rv-actions"><button class="btn ok" type="button" data-approve="${n}">${(it.clip || it.clipSlow) && !it.consent ? "Approve anyway" : "Approve"}</button><button class="btn" type="button" data-decline="${n}">Decline</button></div></article>`;
   }).join("");
 }
 async function decide(n, ok){
   const q = queue[n]; if (!q || !sb) return;
   const it = q.it;
-  if (ok && (it.clip || it.clipSlow) && !it.consent) return;
+  // A recording sent before consent was asked needs a second, deliberate click from the editor.
+  if (ok && (it.clip || it.clipSlow) && !it.consent && !it.armed) {
+    it.armed = true;
+    const b = document.querySelector(`[data-approve="${n}"]`);
+    if (b) b.textContent = "Click again to publish without consent";
+    return;
+  }
   const btns = document.querySelectorAll(`[data-approve="${n}"],[data-decline="${n}"]`); btns.forEach(b => b.disabled = true);
   try {
     if (ok) {

@@ -5,4 +5,4 @@ alter table public.contributions add column if not exists consent boolean not nu
 
 alter table public.contributions drop constraint if exists recordings_need_consent;
 alter table public.contributions add constraint recordings_need_consent
-  check (consent or (clip = '' and clip_slow = '')) not valid;  -- "not valid": older recordings are kept as they are
+  check (consent or status <> 'pending' or (clip = '' and clip_slow = '')) not valid;

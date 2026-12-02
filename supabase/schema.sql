@@ -37,7 +37,7 @@ create table if not exists public.contributions (
 );
 alter table public.contributions drop constraint if exists recordings_need_consent;
 alter table public.contributions add constraint recordings_need_consent
-  check (consent or (clip = '' and clip_slow = '')) not valid;
+  check (consent or status <> 'pending' or (clip = '' and clip_slow = '')) not valid;
 create index if not exists contributions_status_created on public.contributions (status, created_at);
 
 create table if not exists public.approved (
