@@ -798,7 +798,7 @@ function openName(i){
     <div class="actions">
       <button class="btn red" type="button" data-suggest="meaning" data-name="${esc(e.name)}">${e.meanings.length?"Add a meaning or correction":"Share the meaning"}</button>
       <button class="btn" type="button" data-suggest="spelling" data-name="${esc(e.name)}">Add a spelling</button>
-      <button class="btn" type="button" data-suggest="audio" data-name="${esc(e.name)}">${e.audio.length?"Add another pronunciation":"Add pronunciation"}</button>
+      <button class="btn" type="button" data-recname="${esc(e.name)}">${e.audio.length?"Record another pronunciation":"Record the name"}</button>
     </div></div>`;
   $("#scrim").hidden = false; document.body.style.overflow = "hidden"; $("#card-close").focus();
 }
@@ -876,7 +876,7 @@ function prefill(kind, name){
   const e = name && index.get(key(name));
   if (e && e.tribes.length === 1 && TRIBE_LIST.includes(e.tribes[0])) $("#c-tribe").value = e.tribes[0];
   if (e && e.g) $("#c-gender").value = e.g;
-  nameHint(); closeName();
+  nameHint(); consentUI(); closeName();
   document.getElementById("contribute").scrollIntoView({behavior: reduce() ? "auto" : "smooth"});
   setTimeout(() => (kind==="spelling"?$("#c-variants"):kind==="audio"?$("#c-audio"):name?$("#c-meaning"):$("#c-name")).focus({preventScroll:true}), 350);
 }
@@ -985,7 +985,8 @@ async function submit(ev){
     if (error && /consent/i.test(error.message || "")) { delete row.consent; ({ error } = await sb.from("contributions").insert(row)); }
     if (error) throw error;
     myItems.push({id, kind, name, at, status: "pending"}); mineStore.set(myItems); renderMine();
-    showMsg("ok", `Thank you. <b>${esc(name)}</b> is waiting for review. Send another whenever you like.`);
+    const said = !!(clip || clipSlow);
+    showMsg("ok", `Thank you. <b>${esc(name)}</b> is waiting for review. Send another whenever you like.` + (said ? "" : ` <button class="btn" type="button" data-recname="${esc(name)}">Record how it's said</button>`));
     resetForm();
   } catch (e) {
     const code = e && (e.statusCode || e.status);
@@ -1212,6 +1213,7 @@ document.addEventListener("click", ev => {
   if (d.quick) { state.q = d.quick; $("#q").value = d.quick; state.letter = ""; state.theme = ""; state.tribe = ""; if (/^(Kpelle|Kru)$/.test(d.quick)) { state.tribe = d.quick; state.q = ""; $("#q").value = ""; } update(true); return; }
   if (d.clear) { if (d.clear === "all" ) { state.q = ""; state.gender = state.theme = state.tribe = state.letter = ""; $("#q").value = ""; } else { state[d.clear] = ""; if (d.clear === "q") $("#q").value = ""; } update(); return; }
   if (d.bo) { boTribe = d.bo; renderBO(); return; }
+  if (d.recname !== undefined) { prefill("audio", d.recname); if (!rec) toggleRec("c"); return; }
   if (d.suggest) { prefill(d.suggest, d.name); return; }
   if (d.prefill !== undefined) { ev.preventDefault(); prefill("new", d.prefill); return; }
   if (d.play) { playClip(publicClip(d.play), t, d.rate ? +d.rate : 0); return; }
