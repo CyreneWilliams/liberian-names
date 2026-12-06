@@ -14095,6 +14095,42 @@
     "No meaning yet",
     "No gender given"
    ]
+  },
+  {
+   "variants": [],
+   "pronunciation": [],
+   "gender": "Unknown",
+   "meanings": [],
+   "notes": [],
+   "submissions": 0,
+   "source_rows": [],
+   "issues": [
+    "No meaning yet"
+   ],
+   "id": "neajai",
+   "name": "Neajai",
+   "tribes": [
+    "Bassa"
+   ],
+   "surname": false
+  },
+  {
+   "variants": [],
+   "pronunciation": [],
+   "gender": "Unknown",
+   "meanings": [],
+   "notes": [],
+   "submissions": 0,
+   "source_rows": [],
+   "issues": [
+    "No meaning yet"
+   ],
+   "id": "pailey",
+   "name": "Pailey",
+   "tribes": [
+    "Bassa"
+   ],
+   "surname": true
   }
  ]
 }
